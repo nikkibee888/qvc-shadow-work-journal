@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadow Work Journal · Quantum Visibility Collective</title>
+<meta name="description" content="A private shadow work journal from Quantum Visibility Collective. Meet what hides, then let yourself be seen.">
+<meta name="theme-color" content="#12121C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#12121C; --fg:#F0EAFF; --dim:#DDD4EE; --mute:#C9BDDC;
+  --lav:#BC99FA; --peri:#B9BAFD; --violet:#8A7AF7; --violet-hot:#9B8DFA;
+  --magenta:#E472D2; --fairy:#FFA9F7; --orchid:#FBCFEA; --aqua:#4AEDFE;
+  --green:#5AF7AE; --line:rgba(255,255,255,.1); --card:rgba(255,255,255,.045);
+  --grad:linear-gradient(90deg,#B9BAFD,#BC99FA,#8A7AF7,#FFA9F7,#E472D2,#FAC1E4,#FED8AB,#5AF7AE,#4AEDFE,#87B6FA);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--space);color:var(--fg);font-family:Montserrat,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+button,select{font:inherit}
+button{cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.85;transform:scale(1)}}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 88px}
+.hero{text-align:center;padding:52px 0 28px}
+.eye{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--magenta);margin:0 0 18px}
+.gt{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(42px,8vw,76px);line-height:1.02;margin:0;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gflow 14s linear infinite}
+@keyframes gflow{to{background-position:200% center}}
+.tag{font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--orchid);margin:18px 0 0}
+.lede{max-width:560px;margin:14px auto 0;color:var(--dim)}
+.gbar{height:4px;width:144px;margin:28px auto 0;border-radius:999px;background:var(--grad);background-size:200% auto;animation:gflow 14s linear infinite}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:rgba(18,18,28,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav button{flex:0 0 auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);padding:8px 16px;font-weight:500;font-size:14px}
+nav button.on{background:var(--violet);color:var(--space);border-color:transparent}
+.panel{display:none;padding-top:28px}
+.panel.on{display:block}
+h2.sec{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--magenta);margin:0 0 14px}
+.note{border:1px solid rgba(228,114,210,.3);border-left:4px solid var(--magenta);background:rgba(228,114,210,.1);border-radius:16px;padding:16px 18px;color:var(--orchid)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3,.dtitle{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;margin:0;color:var(--lav)}
+.card p, .muted{color:var(--dim)}
+.scan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scan label{display:block}
+.scan input{width:100%;accent-color:var(--violet)}
+.score{display:block;text-align:center;font-family:"DM Serif Display",serif;font-size:32px;color:var(--aqua);margin-top:6px}
+.callout{border:1px solid rgba(188,153,250,.25);border-left:4px solid var(--aqua);border-radius:16px;background:var(--card);padding:16px 18px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid transparent;font-weight:500;font-size:14px;letter-spacing:.04em;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--peri);outline-offset:3px}
+.btn-primary{background:var(--violet);color:var(--space)}
+.btn-primary:hover{background:var(--violet-hot);box-shadow:0 0 26px rgba(138,122,247,.38)}
+.btn-secondary{background:transparent;border-color:var(--lav);color:var(--lav)}
+.btn-soft{background:rgba(228,114,210,.08);border-color:rgba(228,114,210,.28);color:var(--orchid)}
+.portal{text-align:left;width:100%;color:inherit}
+.portal .bar{display:block;height:4px;width:48px;border-radius:99px;margin-bottom:12px}
+.portal .hz{display:block;margin-top:6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta)}
+.portal.on{border-color:var(--lav)}
+.detail{margin-top:18px}
+.detail .teach{border-left:2px solid rgba(188,153,250,.5);padding-left:14px;color:var(--dim);font-style:italic}
+.prompts{list-style:none;margin:8px 0 0;padding:0}
+.prompts li{border-bottom:1px solid rgba(255,255,255,.08);padding:12px 0 12px 12px}
+.ritual{margin-top:14px;border:1px solid rgba(74,237,254,.25);background:rgba(74,237,254,.05);border-radius:12px;padding:14px 16px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--magenta);font-weight:500}
+.q{font-family:"DM Serif Display",serif;font-size:clamp(28px,4vw,40px);line-height:1.2;margin:8px 0}
+.dots{display:flex;gap:8px;margin:0 0 22px}
+.dots i{height:8px;width:8px;border-radius:99px;background:rgba(255,255,255,.15);display:block}
+.dots i.on{width:28px;background:var(--fairy)}
+.dots i.done{background:var(--violet)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tags button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim);padding:8px 14px}
+.tags button.on{border-color:var(--lav);background:rgba(188,153,250,.15);color:var(--peri)}
+textarea,input[type=text],select{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);padding:12px 14px;font:inherit;line-height:1.6}
+textarea{min-height:140px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:rgba(188,153,250,.7)}
+select{color-scheme:dark}
+label.f{display:block;margin-bottom:16px}
+label.f span{display:block;margin-bottom:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks button{min-height:44px;text-align:left;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--dim);padding:8px 12px}
+.checks button.on{border-color:var(--lav);background:rgba(188,153,250,.1);color:var(--peri)}
+.oracle article{margin-top:16px}
+.oracle li{border-left:2px solid rgba(188,153,250,.45);padding-left:12px;margin:10px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metrics strong{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:48px;color:var(--aqua);line-height:1}
+.actions{list-style:none;margin:0;padding:4px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.actions button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:var(--dim);padding:14px 0;min-height:44px}
+.actions li:last-child button{border-bottom:0}
+.box{width:22px;height:22px;border-radius:6px;border:1px solid rgba(188,153,250,.45);flex:0 0 auto;display:grid;place-items:center;margin-top:2px}
+.actions button.done{color:var(--mute);text-decoration:line-through}
+.actions button.done .box{border-color:var(--green);color:var(--green)}
+.close{text-align:center;padding:28px 18px}
+.close em{font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--dim)}
+.close strong{display:block;margin-top:12px;font-weight:400;color:var(--orchid);font-style:normal;font-family:"DM Serif Display",serif;font-size:clamp(20px,3vw,26px)}
+footer{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);text-align:center}
+footer a{color:var(--mute);letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.row{display:flex;gap:10px;margin-top:16px}
+.row .btn-primary{flex:1}
+.spread-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:16px}
+.week{color:var(--lav);font-size:14px}
+.error{color:var(--fairy);font-size:14px}
+@media(max-width:780px){
+  .grid3,.scan,.metrics{grid-template-columns:1fr 1fr}
+  .checks{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .grid3,.scan{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .gt,.gbar,.star{animation:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <p class="eye">Quantum Visibility Collective</p>
+    <h1 class="gt">Shadow Work<br>Journal</h1>
+    <p class="tag">Where being seen starts on the inside.</p>
+    <p class="lede">A private practice for the woman who feels called to share her voice — and keeps shrinking when the moment arrives. Your words stay on this device.</p>
+    <div class="gbar"></div>
+  </header>
+  <nav aria-label="Journal sections">
+    <button type="button" data-tab="start" class="on">Start here</button>
+    <button type="button" data-tab="portals">The portals</button>
+    <button type="button" data-tab="daily">Daily practice</button>
+    <button type="button" data-tab="oracle">Oracle</button>
+    <button type="button" data-tab="integrate">Integration</button>
+  </nav>
+
+  <section id="tab-start" class="panel on">
+    <aside class="note"><strong style="color:var(--fairy)">A gentle note before you begin.</strong> Shadow work is deep inner work. This journal is a reflection tool, not therapy. If something feels too big, pause and reach for a licensed person who can sit with you. Your pace is part of the practice.</aside>
+    <h2 class="sec" style="margin-top:28px">What this practice is</h2>
+    <div class="grid3">
+      <article class="card"><h3>The shadow</h3><p>The parts we hide, deny, or were taught to keep quiet. In a visibility practice they show up as money fear, going silent, overgiving, and self-erasure.</p></article>
+      <article class="card"><h3>Your work as mirror</h3><p>Undercharging often means not letting yourself receive. Hiding from the camera often means an old fear of judgment. Meeting the pattern changes both.</p></article>
+      <article class="card"><h3>The path</h3><p>Six portals. A seven-step daily practice. Then one honest action. Awareness, excavation, integration — without turning your tenderness into a performance.</p></article>
+    </div>
+    <h2 class="sec" style="margin-top:28px">Your visibility shadow scan · 1 to 10</h2>
+    <p class="muted">1 means this pattern is running the show. 10 means you can feel it and still choose.</p>
+    <div class="scan" id="scan"></div>
+    <article class="callout">
+      <h2 class="sec" style="color:var(--aqua)">Where to begin</h2>
+      <p id="insight" class="muted"></p>
+      <button type="button" class="btn btn-primary" id="openPortal" style="margin-top:14px">Open the portal</button>
+    </article>
+  </section>
+
+  <section id="tab-portals" class="panel">
+    <h2 class="sec">Choose a portal</h2>
+    <p class="muted">Each portal is a doorway, not a diagnosis. Read the teaching, sit with a prompt, then take the ritual only as far as today allows.</p>
+    <div class="grid2" id="portalGrid" style="margin-top:14px"></div>
+    <div id="portalDetail"></div>
+  </section>
+
+  <section id="tab-daily" class="panel">
+    <div style="max-width:680px;margin:0 auto">
+      <div class="spread-top">
+        <p class="tag" id="today" style="margin:0;font-size:22px"></p>
+        <p class="week" id="weekLabel"></p>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div id="stepView"></div>
+    </div>
+  </section>
+
+  <section id="tab-oracle" class="panel">
+    <div style="max-width:680px;margin:0 auto">
+      <p class="muted">Tell the oracle what is alive. She writes from your words — here in the browser, never sent anywhere.</p>
+      <label class="f"><span class="kicker">Your name, if you want it used</span><input id="name" type="text" placeholder="How should she address you?"></label>
+      <label class="f"><span class="kicker">Which portal are you in?</span>
+        <select id="oraclePortal"><option value="">Let her listen and choose…</option></select>
+      </label>
+      <label class="f"><span class="kicker">What is alive right now?</span>
+        <textarea id="context" placeholder="I raised my prices and went quiet. I keep saving posts to drafts…"></textarea>
+      </label>
+      <p class="kicker">What should she create?</p>
+      <div class="checks" id="types"></div>
+      <p class="error" id="oracleError" hidden></p>
+      <button type="button" class="btn btn-primary" id="ask" style="width:100%;margin-top:8px">Consult the oracle</button>
+      <div id="oracleOut" class="oracle"></div>
+    </div>
+  </section>
+
+  <section id="tab-integrate" class="panel">
+    <h2 class="sec">This week’s checkpoint</h2>
+    <div class="metrics" id="metrics"></div>
+    <h2 class="sec" style="margin-top:28px">From shadow to a shift</h2>
+    <article class="callout">
+      <h2 class="sec" style="color:var(--aqua)">Recurring pattern</h2>
+      <p class="muted">What theme kept arriving? Where did you feel most activated?</p>
+      <textarea id="pattern" placeholder="This week, the pattern that kept returning was…"></textarea>
+    </article>
+    <article class="callout">
+      <h2 class="sec" style="color:var(--aqua)">The shift you will make</h2>
+      <p class="muted">How will this change a price, a post, a boundary, a rest, or an offer?</p>
+      <textarea id="shift" placeholder="Because of what I noticed, this week I will…"></textarea>
+    </article>
+    <h2 class="sec" style="margin-top:22px">Integration list</h2>
+    <ul class="actions" id="actions"></ul>
+    <div class="card close" style="margin-top:22px">
+      <p class="kicker">Closing ritual</p>
+      <p><em>After your checkpoint, take three breaths and say:</em><strong>“I integrate what I discover. I let myself be seen from wholeness, not from the wound. I am already the one I have been waiting for.”</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="gt" style="font-size:42px">QVC</p>
+    <p><a href="https://www.skool.com/nikki" target="_blank" rel="noreferrer">Quantum Visibility Collective</a></p>
+    <p class="muted">For women ready to stop hiding and be fully, quietly, unapologetically seen.</p>
+  </footer>
+</div>
+<script>
+const PORTALS = [
+  {id:"money",name:"Money & Receiving",short:"Money",hz:"396 Hz · Letting fear loosen",tone:"Shame, scarcity, undercharging, and the quiet vow to stay small.",color:"#4AEDFE",
+   teaching:"Money shadows usually start as old messages about safety and worth. They show up as undercharging, guilt around being paid, avoiding the numbers, or capping an offer before it has even been made. Receiving is not greed. It is letting the work be met.",
+   prompts:["What was the first message you received about money at home — and which part of it are you still obeying?","If you raised your prices tomorrow, what fear arrives first? Name it in one plain sentence.","Where are you chronically undercharging? What does staying inexpensive protect you from?","Finish this: people who are well paid are ___. Notice the judgment, then the desire underneath it.","Write from the part of you that feels broke to the part of you that could receive. What does she need to hear?","Where are you refusing to receive — a compliment, help, payment, rest?","What would your offers look like if money were allowed to be simple and safe?"],
+   ritual:"Write one specific money shame. Say it aloud once, without fixing it. Then write one kinder sentence that is still honest. End with a real money action, however small."},
+  {id:"visibility",name:"Visibility & Being Seen",short:"Visibility",hz:"741 Hz · Expression & clarity",tone:"Fear of judgment, rejection, going live, and being misunderstood.",color:"#E472D2",
+   teaching:"The fear of being seen is almost always the fear of being rejected or misunderstood. The shadow hides you before anyone else gets the chance.",
+   prompts:["What is the worst thing you imagine if more people actually saw your work?","Who do you picture judging you when you go to post? Describe them specifically.","When did you first learn that being seen was dangerous?","What would you share if you knew no one from your old life would see it?","Where are you almost visible — editing forever, saving drafts, almost pressing publish?","What does the version of you who is fully seen do on an ordinary Tuesday?","What truth are you holding back that wants to be said?"],
+   ritual:"Share one true thing today and stop editing after ten minutes. Hand on heart: “Being seen is allowed. My voice can be unfinished and still matter.”"},
+  {id:"authority",name:"Authority & Leadership",short:"Authority",hz:"528 Hz · Love & transformation",tone:"Fear of being too much, power shadows, and the reluctant leader.",color:"#BC99FA",
+   teaching:"Claiming expertise can feel like becoming someone unsafe. You do not need to be finished to be trustworthy.",
+   prompts:["Where do you shrink at the exact moment you could step forward?","What does the word authority feel like in your body?","Who modeled power in a way that hurt you?","Where are you waiting to feel ready enough before you claim what you already know?","What decision would the fully visible version of you make this week?","Write five sentences that begin with “I lead by…”. Keep them true.","Where are you asking for permission you do not need?"],
+   ritual:"Say: “I am allowed to lead. I do not have to shrink to keep the room comfortable.” Then make one decision you have been stalling on."},
+  {id:"clients",name:"Clients & Boundaries",short:"Boundaries",hz:"432 Hz · Earth & harmony",tone:"People-pleasing, overgiving, the rescuer role, and the fear of no.",color:"#5AF7AE",
+   teaching:"Wanting to help is not the problem. Helping from an unhealed wound is. The people you serve deserve a whole woman, not a disappearing one.",
+   prompts:["Is there someone you feel resentment toward? What are you quietly tolerating?","Where have you given more than the agreement, and said nothing?","What boundary do you need, and what are you afraid will happen if you set it?","What do you make it mean when someone does not take your guidance?","Where are you carrying a result that belongs to them?","Write the message you have been avoiding. Keep it clean.","What would a respectful relationship feel like in your body?"],
+   ritual:"Write one clear, kind boundary. Practice it aloud until it sounds like you, not a disclaimer. Then send it or speak it."},
+  {id:"worth",name:"Self-Worth & Rest",short:"Worth",hz:"963 Hz · Remembering you are already here",tone:"Worth tied to output, hustle shame, perfectionism, and burnout.",color:"#B9BAFD",
+   teaching:"Rest can feel like failure when your value got fused to output. You are allowed to pause and still be worthy of being seen.",
+   prompts:["How do you feel on a quiet day? What story shows up first?","What does your inner critic say when you rest?","Where are you delaying a share until it is perfect?","How much of your worth is currently tied to numbers?","What would you allow if you already knew you were enough?","If this week had four fewer working hours, what would you protect?","Write a note to yourself that has nothing to do with achievement."],
+   ritual:"Choose one rest that is not a productivity trick. Put it on the calendar. Keep it. Journal whatever guilt or relief shows up."},
+  {id:"comparison",name:"Comparison & Envy",short:"Envy",hz:"639 Hz · Connection",tone:"Who stirs you online, and what that mirror is actually showing.",color:"#FBCFEA",
+   teaching:"Envy is information. The woman who stirs you is often holding a desire you have not given yourself permission to want.",
+   prompts:["Who makes you feel smaller right now? Be specific.","What exactly about her visibility triggers you?","What stops you from claiming a version of that for yourself?","Where are you judging someone for something you secretly want?","What desire is hiding inside the trigger?","If you turned this envy into one gentle plan, what is step one?","Write a few lines from a future you who has what you currently envy."],
+   ritual:"Under the strongest trigger, write: “I desire ___.” Then take one aligned action that is yours — not a copy of hers."}
+];
+const LABELS = ["Money & receiving","Visibility & being seen","Authority & leadership","Clients & boundaries","Self-worth & rest","Comparison & envy"];
+const STEPS = [
+  ["Step 1 of 7 · Trigger","What activated you today?","A conversation, a post you almost made, a number, a silence.","Today I felt activated when…"],
+  ["Step 2 of 7 · Meaning","What did you make it mean about you?","The story your mind told before you had time to be fair.","I made it mean that I am…"],
+  ["Step 3 of 7 · Body","Where did you feel it in your body?","Choose what fits, then describe the sensation.","The sensation was…"],
+  ["Step 4 of 7 · Memory","What is the earliest memory with a similar feeling?","Let the body answer. Logic can wait.","I first felt this way when…"],
+  ["Step 5 of 7 · Protection","What is this part trying to protect you from?","It once kept you safe. The method may be old.","This part of me is trying to protect me from…"],
+  ["Step 6 of 7 · Reframe","What does your wiser self want this part to know?","Speak the way you would to a younger you.","Thank you for protecting me. I want you to know…"],
+  ["Step 7 of 7 · Action","One small way you will still let yourself be seen.","Shadow work is not a reason to disappear.","Even with this feeling, today I will…"]
+];
+const SOMATIC = ["Chest tightness","Throat closing","Stomach drop","Shoulders up","Holding breath","Heat rising","Going numb","Head spinning"];
+const ACTIONS = ["Complete today’s seven-step practice","Send the note or post you have been avoiding","Have one honest money conversation","Pause and feel your feet before the next visible task","Say no to one request that is not yours","Take one visible step — a share, a story, a true opinion"];
+const TYPES = [
+  ["prompts","Five deep shadow prompts"],["ritual","Integration ritual"],["strategy","Shadow into a next step"],
+  ["child","Inner child dialogue"],["week","A week of journaling"],["saboteur","Dialogue with the saboteur"]
+];
+const KEY = "qvc-shadow-journal-v1";
+const todayKey = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function blank(){return {scores:[5,5,5,5,5,5],visited:[],entries:{},startedOn:todayKey(),actions:ACTIONS.map(()=>false),pattern:"",shift:"",name:""};}
+function load(){ try{ const p=JSON.parse(localStorage.getItem(KEY)||"null"); if(!p) return blank(); return Object.assign(blank(), p, {scores:(p.scores||[]).length===6?p.scores:[5,5,5,5,5,5]}); }catch(e){ return blank(); } }
+let state = load();
+let tab = "start", step = 0, portalId = null, chosen = ["prompts"], savedNote = false;
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function entry(){ return state.entries[todayKey()] || {steps:["","","","","","",""], tags:[], done:false}; }
+function putEntry(e){ state.entries[todayKey()] = e; save(); }
+function portal(id){ return PORTALS.find(p=>p.id===id); }
+function weekIndex(){ const s=new Date(state.startedOn+"T00:00:00"); const days=Math.max(0,Math.floor((Date.now()-s.getTime())/86400000)); return Math.floor(days/7)+1; }
+function dayOf(){ const s=new Date(state.startedOn+"T00:00:00"); const days=Math.max(0,Math.floor((Date.now()-s.getTime())/86400000)); return (days%7)+1; }
+function daysWeek(){ const s=new Date(state.startedOn+"T00:00:00"); const days=Math.max(0,Math.floor((Date.now()-s.getTime())/86400000)); const off=days-(days%7); let n=0; for(let i=0;i<7;i++){ const d=new Date(s); d.setDate(s.getDate()+off+i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if(state.entries[k]&&state.entries[k].done) n++; } return n; }
+function lowest(){ let b={score:11,i:0}; state.scores.forEach((score,i)=>{ if(score<b.score) b={score,i}; }); return b; }
+
+function show(name){ tab=name; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name)); document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="tab-"+name)); if(name==="portals") renderPortals(); if(name==="daily") renderDaily(); if(name==="integrate") renderIntegrate(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.tab)));
+
+function renderScan(){
+  const root=document.getElementById("scan"); root.innerHTML="";
+  LABELS.forEach((label,i)=>{
+    const lab=document.createElement("label"); lab.className="card";
+    lab.innerHTML=`<span class="muted" style="display:block;font-size:14px;margin-bottom:8px">${label}</span><input type="range" min="1" max="10" value="${state.scores[i]}" aria-label="${label}"><span class="score">${state.scores[i]}</span>`;
+    lab.querySelector("input").addEventListener("input",ev=>{ state.scores[i]=Number(ev.target.value); lab.querySelector(".score").textContent=state.scores[i]; save(); renderInsight(); });
+    root.appendChild(lab);
+  });
+  renderInsight();
+}
+function renderInsight(){
+  const low=lowest(); const p=PORTALS[low.i];
+  document.getElementById("insight").innerHTML=`The deepest work right now is <span style="color:var(--fg)">${p.name}</span> (score ${low.score}). Start in that portal. A lower number is not a failing — it is where the unconscious pattern is most active.`;
+  const btn=document.getElementById("openPortal");
+  btn.textContent=`Open the ${p.short.toLowerCase()} portal`;
+  btn.onclick=()=>{ portalId=p.id; if(!state.visited.includes(p.id)) state.visited.push(p.id); save(); show("portals"); };
+}
+function renderPortals(){
+  const grid=document.getElementById("portalGrid"); grid.innerHTML="";
+  PORTALS.forEach(p=>{
+    const b=document.createElement("button"); b.type="button"; b.className="card portal"+(portalId===p.id?" on":"");
+    b.innerHTML=`<span class="bar" style="background:${p.color}"></span><span class="dtitle" style="color:var(--fg)">${p.name}</span><span class="hz">${p.hz}</span><span class="muted" style="display:block;margin-top:10px;font-size:14px">${p.tone}</span>`;
+    b.onclick=()=>{ portalId=p.id; if(!state.visited.includes(p.id)) state.visited.push(p.id); save(); renderPortals(); };
+    grid.appendChild(b);
+  });
+  const d=document.getElementById("portalDetail");
+  const p=portal(portalId);
+  if(!p){ d.innerHTML=""; return; }
+  d.innerHTML=`<article class="card detail"><h3>${p.name}</h3><p class="teach">${p.teaching}</p><h2 class="sec" style="margin-top:18px">Shadow prompts</h2><ul class="prompts">${p.prompts.map(x=>`<li>${x}</li>`).join("")}</ul><div class="ritual"><p class="kicker" style="color:var(--aqua)">Integration ritual</p><p class="muted">${p.ritual}</p></div><button type="button" class="btn btn-primary" id="toDaily" style="margin-top:16px">Bring this into today’s practice</button></article>`;
+  document.getElementById("toDaily").onclick=()=>{ step=0; savedNote=false; show("daily"); };
+}
+function renderDaily(){
+  document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  document.getElementById("weekLabel").textContent=`Week ${weekIndex()} · Day ${dayOf()}`;
+  const e=entry();
+  document.getElementById("dots").innerHTML=STEPS.map((_,i)=>`<i class="${i===step?"on":(i<step||e.done)?"done":""}"></i>`).join("");
+  const view=document.getElementById("stepView");
+  if(savedNote && e.done){
+    view.innerHTML=`<div class="card" style="border-color:rgba(90,247,174,.3)"><p class="kicker" style="color:var(--green)">Held for today</p><h3 style="color:var(--fg);margin-top:8px">You stayed with it.</h3><p class="muted">Today’s seven steps are saved on this device.</p><div class="row"><button type="button" class="btn btn-primary" id="goInt">Open integration</button><button type="button" class="btn btn-secondary" id="reread">Read it back</button></div></div>`;
+    document.getElementById("goInt").onclick=()=>show("integrate");
+    document.getElementById("reread").onclick=()=>{ savedNote=false; step=0; renderDaily(); };
+    return;
+  }
+  const s=STEPS[step];
+  const tags=step===2?`<div class="tags">${SOMATIC.map(t=>`<button type="button" class="${e.tags.includes(t)?"on":""}" data-tag="${t}">${t}</button>`).join("")}</div>`:"";
+  view.innerHTML=`<p class="kicker">${s[0]}</p><h2 class="q">${s[1]}</h2><p class="muted" style="font-style:italic">${s[2]}</p>${tags}<textarea id="stepText" placeholder="${s[3]}">${escapeHtml(e.steps[step]||"")}</textarea>${step===6?'<p class="muted" style="margin-top:12px">After this step, Integration turns the feeling into one concrete shift.</p>':""}<div class="row">${step>0?'<button type="button" class="btn btn-secondary" id="back">Back</button>':""}<button type="button" class="btn btn-primary" id="next">${step===6?"Keep today’s practice":"Continue"}</button></div>`;
+  const area=document.getElementById("stepText");
+  area.addEventListener("input",()=>{ const cur=entry(); cur.steps[step]=area.value; cur.done=false; putEntry(cur); savedNote=false; });
+  view.querySelectorAll("[data-tag]").forEach(btn=>btn.onclick=()=>{ const cur=entry(); const t=btn.dataset.tag; cur.tags=cur.tags.includes(t)?cur.tags.filter(x=>x!==t):cur.tags.concat(t); putEntry(cur); renderDaily(); area.focus(); });
+  const back=document.getElementById("back"); if(back) back.onclick=()=>{ step--; renderDaily(); };
+  document.getElementById("next").onclick=()=>{ if(step<6){ step++; renderDaily(); } else { const cur=entry(); cur.done=true; putEntry(cur); savedNote=true; renderDaily(); } };
+}
+function escapeHtml(s){
+  return String(s)
+    .replace(/&/g, "&" + "amp;")
+    .replace(/</g, "&" + "lt;")
+    .replace(/>/g, "&" + "gt;")
+    .replace(/"/g, "&" + "quot;")
+    .replace(/'/g, "&" + "#39;");
+}
+function infer(text, chosenPortal){ if(chosenPortal) return chosenPortal; const t=text.toLowerCase(); if(/money|price|charg|invoice|paid|sale|income/.test(t)) return "money"; if(/boundar|client|resent|overgiv/.test(t)) return "clients"; if(/rest|burn|perfect|worth|hustle|tired/.test(t)) return "worth"; if(/envi|compar|jealous|scrolling/.test(t)) return "comparison"; if(/lead|expert|authorit|shrink/.test(t)) return "authority"; return "visibility"; }
+function compose(){
+  const lived=(document.getElementById("context").value||"").replace(/\s+/g," ").trim() || "the pattern that keeps visiting when you try to be seen";
+  const id=infer(lived, document.getElementById("oraclePortal").value);
+  const p=portal(id);
+  const name=(state.name||"").trim();
+  const address=name||"Love";
+  const who=name||"you";
+  const blocks=[{title:"What the oracle is hearing",intro:`${address}, this sits in ${p.name}. Under “${lived}” there is a pattern with a history, not a character flaw. We will not rush you past the feeling, and we will not leave you hiding in it.`,lines:[]}];
+  const use = chosen.length? chosen.slice(): ["prompts"];
+  if(use.includes("prompts")) blocks.push({title:"Five prompts for this exact season",intro:`Written for ${who}, inside ${p.name}.`,lines:[
+    `When you say “${lived},” what do you immediately make it mean about your worth?`,
+    `Where in your body does “${lived}” land? Describe the sensation without explaining it away.`,
+    `What younger moment taught you that this kind of visibility was unsafe? One scene is enough.`,
+    `What is the protective part trying to spare you from if this got worse?`,
+    `If being seen did not require you to be finished, what is the smallest true thing you could share about this?`
+  ]});
+  if(use.includes("ritual")) blocks.push({title:"Integration ritual",intro:p.name+". Ten quiet minutes.",lines:[`Read your words once: “${lived}.”`,"Hand on heart, name the part that showed up.",p.ritual,"Close by saying: I can feel this and still belong to myself."]});
+  if(use.includes("strategy")) blocks.push({title:"Shadow into a next step",lines:[`“${lived}” is a pattern with a history.`,`Take one step that is slightly more honest than last time — a price, a post, a boundary, a rest, or a decision.`,`After you do it, note what your body did.`]});
+  if(use.includes("child")) blocks.push({title:"Inner child dialogue",lines:[`Younger you: if we touch “${lived},” something bad might happen. I learned to hide or help so we would stay safe.`,`${address}: I see why you did that. You were not too much. I will not abandon you to be impressive.`,`Ask her what she needs before one visible step. Promise only what you will keep.`]});
+  if(use.includes("week")) blocks.push({title:"A week inside this portal",intro:`Theme: ${p.name}.`,lines:["Day 1 — Name the trigger. No fixing.","Day 2 — Body only.","Day 3 — The earliest similar feeling.","Day 4 — The protector’s job description.","Day 5 — A letter from your wiser self.","Day 6 — One visible action, small enough to finish.","Day 7 — What changed, even slightly?"]});
+  if(use.includes("saboteur")) blocks.push({title:"Dialogue with the saboteur",lines:[`Saboteur: If we touch “${lived},” we will be humiliated. Better to wait.`,`${address}: Humiliation was real once. Waiting has also cost us.`,`You: We tell the truth in one small place. You can come with me. You do not get to drive.`]});
+  blocks.push({title:"A grounding reminder",lines:["You do not have to fix yourself to be seen. Stay with one true sentence and one small visible act. Quantum Visibility is a practice, not a performance."]});
+  return blocks;
+}
+function renderOracle(){
+  const sel=document.getElementById("oraclePortal");
+  if(sel.options.length===1) PORTALS.forEach(p=>{ const o=document.createElement("option"); o.value=p.id; o.textContent=p.name; sel.appendChild(o); });
+  document.getElementById("name").value=state.name||"";
+  const box=document.getElementById("types");
+  if(!box.childElementCount){
+    TYPES.forEach(([id,label])=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=label; b.className=chosen.includes(id)?"on":"";
+      b.onclick=()=>{ chosen=chosen.includes(id)?chosen.filter(x=>x!==id):chosen.concat(id); b.classList.toggle("on"); };
+      box.appendChild(b);
+    });
+  }
+}
+function renderIntegrate(){
+  const done=state.actions.filter(Boolean).length;
+  document.getElementById("metrics").innerHTML=`
+    <article class="card"><p class="kicker">Days practiced</p><strong>${daysWeek()}</strong><p class="muted">of 7 this week</p></article>
+    <article class="card"><p class="kicker">Portals visited</p><strong>${state.visited.length}</strong><p class="muted">of 6 doorways</p></article>
+    <article class="card"><p class="kicker">Actions kept</p><strong>${done}</strong><p class="muted">on your list</p></article>`;
+  document.getElementById("pattern").value=state.pattern||"";
+  document.getElementById("shift").value=state.shift||"";
+  const ul=document.getElementById("actions"); ul.innerHTML="";
+  ACTIONS.forEach((text,i)=>{
+    const li=document.createElement("li");
+    const b=document.createElement("button"); b.type="button"; b.className=state.actions[i]?"done":"";
+    b.innerHTML=`<span class="box">${state.actions[i]?"✓":""}</span><span>${text}</span>`;
+    b.onclick=()=>{ state.actions[i]=!state.actions[i]; save(); renderIntegrate(); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+document.getElementById("name").addEventListener("input",e=>{ state.name=e.target.value; save(); });
+document.getElementById("pattern").addEventListener("input",e=>{ state.pattern=e.target.value; save(); });
+document.getElementById("shift").addEventListener("input",e=>{ state.shift=e.target.value; save(); });
+document.getElementById("ask").onclick=()=>{
+  const ctx=document.getElementById("context").value.trim();
+  const portalChosen=document.getElementById("oraclePortal").value;
+  const err=document.getElementById("oracleError");
+  if(!ctx && !portalChosen){ err.hidden=false; err.textContent="Choose a portal or tell her what is alive."; return; }
+  err.hidden=true;
+  const blocks=compose();
+  const out=document.getElementById("oracleOut");
+  out.innerHTML=`<div class="card" style="margin-top:18px;border-color:rgba(188,153,250,.35)"><p class="kicker">For your journal</p>${blocks.map(b=>`<article><h3>${b.title}</h3>${b.intro?`<p class="muted">${escapeHtml(b.intro)}</p>`:""}${b.lines.length?`<ul>${b.lines.map(l=>`<li>${escapeHtml(l)}</li>`).join("")}</ul>`:""}</article>`).join("")}<button type="button" class="btn btn-soft" id="copy">Copy into your notes</button></div>`;
+  document.getElementById("copy").onclick=async()=>{
+    const text=blocks.map(b=>b.title.toUpperCase()+"\n"+(b.intro?b.intro+"\n":"")+b.lines.map((l,i)=> (b.lines.length>1?(i+1)+". ":"")+l).join("\n")).join("\n\n");
+    try{ await navigator.clipboard.writeText(text); document.getElementById("copy").textContent="Copied"; }catch(e){}
+  };
+};
+
+(function stars(){
+  const layer=document.getElementById("stars");
+  const cols=["#FFA9F7","#FBCFEA","#FAC1E4","#BC99FA","#FFFFFF"];
+  for(let i=0;i<22;i++){
+    const el=document.createElement("span"); el.className="star";
+    const s=(Math.random()*1.4+0.8).toFixed(2);
+    const c=cols[i%cols.length];
+    el.style.cssText=`left:${(i*37)%100}%;top:${(i*53)%100}%;width:${s}px;height:${s}px;background:${c};box-shadow:0 0 ${s*3}px ${c};animation-delay:${(i%7)*0.4}s;animation-duration:${4+ (i%5)}s`;
+    layer.appendChild(el);
+  }
+})();
+renderScan();
+renderOracle();
+</script>
+</body>
+</html>
